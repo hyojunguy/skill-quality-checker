@@ -1,0 +1,17 @@
+{
+  "_comment": "Sample SKILL.md files with hand-defensible score bands. The `prompt` field holds the whole SKILL.md; `tool` is unused (skills have no tool schema). Tight guarantee is JS<->Python parity (audit); bands are loose sanity anchors.",
+  "cases": [
+    {
+      "id": "good",
+      "prompt": "---\nname: report-to-slack\ndescription: Generates a branded DOCX report and posts a summary to Slack. Use when the user says \"보고서 슬랙에 올려줘\", \"report to slack\", \"리서치해서 보고\". Do NOT use for raw markdown notes (use md-to-notion instead).\n---\n\n# report-to-slack\n\nThis skill produces a branded .docx report from a research brief and posts a summary to #h-report. Single job: research brief in, deployed report out.\n\n## When to use\nUse when: \"보고서 작성\", \"report to slack\", \"슬랙에 리포트\". Do NOT use for internal scratch notes, or PPT decks (use branded-deck instead).\n\n## Inputs\n- A topic or research brief (required)\n- depth: quick | standard | deep\n\n## Output\nReturns a rendered `.docx` (not raw markdown) plus a Slack thread link. A correct result: file over 20KB, Drive link is anyone-reader, Slack post uses mrkdwn. This is the deliverable.\n\n## Steps\n1. Research the topic (WebSearch + KB) and validate the sources.\n2. Emit report-data.json (data only).\n3. Run the renderer:\n   ```bash\n   .venv/bin/python scripts/jarvis_report_render.py report-data.json --out out.docx\n   ```\n4. Upload to Drive, set anyone-reader, then post to Slack.\n\n## Example\nFor instance: input \"AI 시장 보고서\" produces `2026-07-12-ai-market.docx` plus a Slack summary of 5 bullets.\n\n## Output format\nSlack post (mrkdwn): *title* / summary bullets / <drive|link>. Never post `###` headers or pipe tables — Slack renders them raw.\n\n## Constraints\nThe deliverable must be a .docx binary; raw .md is not a report. Validate the file exists and size is over 20KB before posting.\n\n## Gotchas\n- gotcha: gws stdout prints a keyring header — parse JSON from the first brace.\n- Do not upload markdown as textContent; it isn't a report.\n- On failure to upload, fall back to scripts/slack_upload_file.py with the user token; never silently skip.\n\n| step | owner |\n| --- | --- |\n| render | code |\n| post | code |\n\n## Reference\nSee references/deck-routing.md for the PPT path. Keep this SKILL.md concise; heavy detail lives in REFERENCE.md (progressive disclosure).",
+      "tool": "",
+      "expect": { "totalMin": 85, "totalMax": 100, "gradeIn": ["A"] }
+    },
+    {
+      "id": "weak",
+      "prompt": "# helper\n\nThis helps with stuff. Ask it and it will try to do the thing you want.",
+      "tool": "",
+      "expect": { "totalMin": 0, "totalMax": 35, "gradeIn": ["F", "D"] }
+    }
+  ]
+}

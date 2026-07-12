@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Quality Checker · is your SKILL.md actually good?</title>
+<meta name="description" content="Paste a SKILL.md (or load one by URL / from skills.sh). A free, client-side static analyzer scores it on five authoring axes — Discoverability, Scope, Actionability, Guardrails, Structure — and shows exactly what to add. EN/KO. No key, no login, no data egress.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <h1>Skill Quality Checker</h1>
+    <div class="segmented lang" id="langToggle" role="group" aria-label="Language">
+      <label><input type="radio" name="lang" value="ko" checked> 한국어</label>
+      <label><input type="radio" name="lang" value="en"> EN</label>
+    </div>
+  </div>
+  <p class="sub" id="sub">Paste your agent's <b>system prompt</b> and <b>tool schema</b>. A rule-based static analyzer scores the harness on five axes — <b>Loop · Verification · Tracing · Memory · Safety</b> — flags the exact gaps, and can <b>generate a hardened prompt</b> that satisfies all five. Like ESLint, but for agent harnesses. <b>No key · no server · no data leaves your browser.</b></p>
+</header>
+
+<main id="app">
+  <section class="panel inputs">
+    <h2 id="inHead">Input</h2>
+
+    <div class="loader" id="loader">
+      <div class="loader-lbl" id="loadFromLbl">Load from a URL or file</div>
+      <div class="loader-row">
+        <input type="text" id="srcUrl" placeholder="raw.githubusercontent.com/…/SKILL.md  or a github.com …/blob/… URL">
+        <button class="btn" id="btnFetch" type="button">Fetch</button>
+      </div>
+      <div class="loader-row">
+        <select id="skillSelect" aria-label="Popular skills"></select>
+        <button class="btn" id="btnCheckSkill" type="button">Check</button>
+      </div>
+      <div class="dropzone" id="dropZone"><span id="dropText">Drop a SKILL.md / agent .md here, or </span><label class="link" for="fileInput" id="browseLbl">browse</label></div>
+      <input type="file" id="fileInput" accept=".md,.markdown,.mdx,.txt,.json" hidden>
+      <div class="load-status" id="loadStatus" role="status"></div>
+      <div class="disclaimer" id="disclaimer" hidden></div>
+    </div>
+
+    <label id="lblPrompt">SKILL.md <span class="hint" id="hintPrompt">frontmatter + body of the skill</span>
+      <textarea id="prompt" rows="16" placeholder="---&#10;name: my-skill&#10;description: …&#10;---&#10;# my-skill&#10;…"></textarea>
+    </label>
+    <div class="row">
+      <button class="btn" data-ex="good" type="button" id="exStrong">Good example (reference)</button>
+      <button class="btn" data-ex="weak" type="button" id="exWeak">Load weak example</button>
+      <button class="btn" data-ex="clear" type="button" id="btnClear">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel results">
+    <h2><span id="scoreHead">Score</span> <span id="gradeBadge"></span></h2>
+    <div id="out"><p class="dim" id="placeholder">Paste a harness (or load an example) to see the five-axis breakdown.</p></div>
+  </section>
+</main>
+
+<section class="how generator">
+  <div class="panel">
+    <div class="gen-head">
+      <h2 id="genHead">Generate a hardened prompt</h2>
+      <div class="segmented gen-mode" id="genMode" role="group" aria-label="Generator mode">
+        <label><input type="radio" name="genmode" value="gaps" checked> <span id="modeGaps">Fill the gaps</span></label>
+        <label><input type="radio" name="genmode" value="all"> <span id="modeAll">Full contract</span></label>
+      </div>
+    </div>
+    <p class="dim" id="genSub">Keeps your rough prompt as the intent and appends a deterministic operating contract that covers the missing axes — so the result scores near-100. No model call; runs in your browser.</p>
+    <div class="row">
+      <button class="btn primary" id="btnGen" type="button">Generate</button>
+      <button class="btn" id="btnCopy" type="button" disabled>Copy</button>
+    </div>
+    <textarea id="genOut" rows="14" readonly placeholder="The hardened prompt appears here…"></textarea>
+  </div>
+</section>
+
+<section class="how">
+  <details open>
+    <summary id="howAxesSummary">What the five axes mean</summary>
+    <div id="howAxesBody"></div>
+  </details>
+  <details>
+    <summary id="howScoreSummary">How the score works (and its limits)</summary>
+    <div id="howScoreBody"></div>
+  </details>
+</section>
+
+<footer>
+  <p id="footer">100% client-side · <a href="https://github.com/hyojunguy/harness-quality-checker">GitHub</a> · MIT · a vendor-neutral self-diagnostic. Scores are heuristic estimates, not a guarantee.</p>
+</footer>
+
+<script src="assets/compute.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
