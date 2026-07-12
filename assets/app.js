@@ -21,6 +21,7 @@
       sub: 'Paste a <b>SKILL.md</b> — or <b>load one by URL / file / from skills.sh</b>. A rule-based static analyzer scores its authoring quality on five axes — <b>Discoverability · Scope · Actionability · Guardrails · Structure</b> — and shows exactly what to add. This checks <b>skill quality</b>; for an agent loop\'s <b>harness</b>, use <a href="https://hyojunguy.github.io/harness-quality-checker/">harness-quality-checker</a>. <b>No key · no server · no data leaves your browser.</b>',
       inHead: "Input", loadFrom: "Load from a URL, file, or skills.sh", fetch: "Fetch", check: "Check",
       dropText: "Drop a SKILL.md here, or ", browse: "browse", skillPlaceholder: "Browse popular skills (skills.sh)…",
+      harnessXlink: 'Checking an agent <b>harness</b> (system prompt + tools), not a skill? → <a href="https://hyojunguy.github.io/harness-quality-checker/">harness-quality-checker</a>',
       lblPrompt: "SKILL.md", hintPrompt: "frontmatter + body of the skill",
       exStrong: "Good example (reference)", exWeak: "Load weak example", clear: "Clear",
       scoreHead: "Score", placeholder: "Paste a SKILL.md, load a file, or pick a skill to see the five-axis breakdown.",
@@ -41,6 +42,7 @@
       sub: '<b>SKILL.md</b>를 붙여넣거나 — <b>URL·파일·skills.sh에서 불러오세요</b>. 규칙 기반 정적 분석기가 저작 품질을 5축 — <b>발견성 · 범위 · 실행가능성 · 가드레일 · 구조</b> — 으로 채점하고 무엇을 더할지 정확히 알려줍니다. 이건 <b>스킬 품질</b> 검사예요; 에이전트 루프의 <b>하네스</b>는 <a href="https://hyojunguy.github.io/harness-quality-checker/">harness-quality-checker</a>를 쓰세요. <b>키 없음 · 서버 없음 · 데이터가 브라우저를 벗어나지 않음.</b>',
       inHead: "입력", loadFrom: "URL·파일·skills.sh에서 불러오기", fetch: "가져오기", check: "검사",
       dropText: "SKILL.md 파일을 여기에 놓거나, ", browse: "찾아보기", skillPlaceholder: "인기 스킬 둘러보기 (skills.sh)…",
+      harnessXlink: '스킬이 아니라 에이전트 <b>하네스</b>(시스템 프롬프트 + 툴)를 검사하나요? → <a href="https://hyojunguy.github.io/harness-quality-checker/">harness-quality-checker</a>',
       lblPrompt: "SKILL.md", hintPrompt: "스킬의 frontmatter + 본문",
       exStrong: "좋은 예시 (참고)", exWeak: "약한 예시 불러오기", clear: "지우기",
       scoreHead: "점수", placeholder: "SKILL.md를 붙여넣거나, 파일을 불러오거나, 스킬을 고르면 5축 분석이 표시됩니다.",
@@ -70,6 +72,7 @@
     $("dropText").textContent = t.dropText;
     $("browseLbl").textContent = t.browse;
     if (skillSelect.options[0]) skillSelect.options[0].textContent = t.skillPlaceholder;
+    $("harnessXlink").innerHTML = t.harnessXlink;
     $("lblPrompt").childNodes[0].nodeValue = t.lblPrompt + " ";
     $("hintPrompt").textContent = t.hintPrompt;
     $("exStrong").textContent = t.exStrong;
